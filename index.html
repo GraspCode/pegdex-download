@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Pegdex – Deine Hot-Wheels-Sammlung als App</title>
+<meta name="description" content="Pegdex ist die App für deine Hot-Wheels-Sammlung: Autos erfassen, Serien im Blick, Statistik, Tauschliste und mehr. Kostenlos als Android-App herunterladen.">
+<meta name="theme-color" content="#0B1220">
+<meta property="og:title" content="Pegdex – Deine Hot-Wheels-Sammlung als App">
+<meta property="og:description" content="Autos erfassen, Serien im Blick, Statistik, Tauschliste. Kostenlos für Android.">
+<meta property="og:image" content="icon-512.png">
+<link rel="icon" href="icon.png">
+<style>
+:root{--bg:#0B1220;--surface:#121B2E;--line:#22304D;--text:#F2F5FA;--muted:#9AA8C2;--accent:#FF8A1F}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font:16px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:var(--accent)}
+.wrap{max-width:1040px;margin:0 auto;padding:0 22px}
+header{padding:22px 0;display:flex;align-items:center;gap:12px}
+header img{width:40px;height:40px;border-radius:10px}
+header b{font-size:20px;letter-spacing:.2px}
+header nav{margin-left:auto;display:flex;gap:20px;font-size:15px}
+header nav a{color:var(--muted);text-decoration:none}
+header nav a:hover{color:var(--text)}
+.hero{display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center;padding:34px 0 70px}
+.eyebrow{display:inline-flex;align-items:center;gap:10px;color:var(--muted);font-size:13px;letter-spacing:.18em;text-transform:uppercase}
+.eyebrow:before{content:"";width:26px;height:3px;border-radius:2px;background:var(--accent)}
+h1{font-size:clamp(38px,6vw,62px);line-height:1.05;margin:14px 0 18px;letter-spacing:-.02em}
+h1 span{color:var(--accent)}
+.lead{color:var(--muted);font-size:19px;max-width:520px}
+.cta{display:flex;flex-wrap:wrap;gap:14px;align-items:center;margin:30px 0 12px}
+.btn{display:inline-flex;align-items:center;gap:10px;background:var(--accent);color:#1a0e00;font-weight:700;font-size:18px;padding:16px 28px;border-radius:999px;text-decoration:none;box-shadow:0 10px 30px -8px rgba(255,138,31,.55);transition:transform .15s}
+.btn:hover{transform:translateY(-2px)}
+.btn svg{width:22px;height:22px}
+.ghost{color:var(--text);text-decoration:none;padding:16px 8px;font-weight:600}
+.meta{color:var(--muted);font-size:14px}
+.phones{position:relative;height:520px}
+.phone{position:absolute;width:230px;border-radius:30px;border:6px solid #1b2742;background:#000;overflow:hidden;box-shadow:0 30px 60px -20px rgba(0,0,0,.7)}
+.phone img{display:block;width:100%}
+.p1{left:2%;top:40px;transform:rotate(-6deg)}
+.p2{left:34%;top:0;z-index:2}
+.p3{right:0;top:56px;transform:rotate(6deg)}
+section{padding:64px 0;border-top:1px solid var(--line)}
+h2{font-size:clamp(28px,4vw,38px);letter-spacing:-.01em;margin-bottom:10px}
+.sub{color:var(--muted);margin-bottom:34px;max-width:620px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:22px}
+.card h3{font-size:18px;margin:10px 0 6px}
+.card p{color:var(--muted);font-size:15px}
+.ico{width:40px;height:40px;border-radius:12px;background:rgba(255,138,31,.14);display:grid;place-items:center;font-size:20px}
+.steps{display:grid;gap:14px;counter-reset:s;max-width:720px}
+.step{display:flex;gap:16px;background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:18px 20px}
+.step:before{counter-increment:s;content:counter(s);flex:none;width:34px;height:34px;border-radius:50%;background:var(--accent);color:#1a0e00;font-weight:800;display:grid;place-items:center}
+.step b{display:block;margin-bottom:2px}
+.step span{color:var(--muted);font-size:15px}
+details{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:16px 20px;margin-bottom:12px;max-width:720px}
+summary{cursor:pointer;font-weight:600}
+details p{color:var(--muted);margin-top:10px;font-size:15px}
+footer{border-top:1px solid var(--line);padding:30px 0 50px;color:var(--muted);font-size:14px;display:flex;flex-wrap:wrap;gap:12px 28px}
+@media(max-width:860px){
+ .hero{grid-template-columns:1fr;padding-bottom:40px}
+ .phones{height:430px;max-width:420px;margin:0 auto;width:100%}
+ .phone{width:44%}
+ header nav{display:none}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+ <img src="icon.png" alt="Pegdex-Logo"><b>Pegdex</b>
+ <nav><a href="#funktionen">Funktionen</a><a href="#installieren">Installieren</a><a href="#fragen">Fragen</a></nav>
+</header>
+
+<div class="hero">
+ <div>
+  <span class="eyebrow">Hot-Wheels-Sammlung</span>
+  <h1>Deine Sammlung.<br><span>Immer dabei.</span></h1>
+  <p class="lead">Pegdex ist die App für Hot-Wheels-Sammler: Autos erfassen, Serien im Blick behalten, Treasure Hunts finden und im Laden sofort sehen, was dir noch fehlt.</p>
+  <div class="cta">
+   <a class="btn" href="pegdex.apk" download="pegdex.apk">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0l-5-5m5 5l5-5M5 21h14"/></svg>
+    Für Android herunterladen
+   </a>
+   <a class="ghost" href="#installieren">So installierst du sie →</a>
+  </div>
+  <p class="meta">Kostenlos · ca. 9 MB · Android · keine Werbung, kein Konto</p>
+ </div>
+ <div class="phones" aria-hidden="true">
+  <div class="phone p1"><img src="s3.jpg" alt=""></div>
+  <div class="phone p3"><img src="s2.jpg" alt=""></div>
+  <div class="phone p2"><img src="s1.jpg" alt=""></div>
+ </div>
+</div>
+</div>
+
+<section id="funktionen"><div class="wrap">
+ <h2>Alles, was ein Sammler braucht</h2>
+ <p class="sub">Pegdex läuft komplett auf deinem Handy. Deine Daten bleiben bei dir.</p>
+ <div class="grid">
+  <div class="card"><div class="ico">🚗</div><h3>Sammelkarten-Look</h3><p>Jedes Auto als eigene Karte mit Fotos, Serie, Jahr, Zustand und Wert. Als Raster oder Liste.</p></div>
+  <div class="card"><div class="ico">🔎</div><h3>Serien im Blick</h3><p>Sieh pro Serie, welche Nummern du schon hast und welche noch fehlen.</p></div>
+  <div class="card"><div class="ico">🛒</div><h3>Einkaufs-Modus</h3><p>Im Laden tippen und sofort wissen: "Habe ich das schon?" Mit Wunschliste zum Abhaken.</p></div>
+  <div class="card"><div class="ico">📊</div><h3>Statistik und Erfolge</h3><p>Sammlerwert, Wertentwicklung, Autos pro Serie und Jahr, dazu 12 Erfolge zum Freischalten.</p></div>
+  <div class="card"><div class="ico">🔁</div><h3>Tauschliste und Poster</h3><p>Doppelte als Tauschliste teilen oder ein Poster deiner Lieblingsautos als Bild erstellen.</p></div>
+  <div class="card"><div class="ico">🔒</div><h3>PIN und Fingerabdruck</h3><p>Sperre die App mit PIN und Fingerabdruck. Dazu vier Farbvarianten, hell oder dunkel.</p></div>
+  <div class="card"><div class="ico">⏰</div><h3>Neue Serien</h3><p>Trag Erscheinungstermine ein und lass dich vor dem Verkaufsstart erinnern.</p></div>
+  <div class="card"><div class="ico">💾</div><h3>Backup und zwei Handys</h3><p>Sichere deine Sammlung als Datei und gleiche sie zwischen zwei Handys ab.</p></div>
+ </div>
+</div></section>
+
+<section id="installieren"><div class="wrap">
+ <h2>So installierst du Pegdex</h2>
+ <p class="sub">Pegdex ist nicht im Play Store. Du installierst die Datei direkt. Das dauert eine Minute.</p>
+ <div class="steps">
+  <div class="step"><div><b>APK herunterladen</b><span>Tippe oben auf "Für Android herunterladen". Wenn Chrome nachfragt, ob du die Datei behalten willst, bestätige das.</span></div></div>
+  <div class="step"><div><b>Datei öffnen</b><span>Öffne die fertige Datei pegdex.apk in der Benachrichtigung oder im Ordner "Downloads".</span></div></div>
+  <div class="step"><div><b>Installation erlauben</b><span>Android fragt einmal, ob dein Browser Apps installieren darf. Erlaube es für diese Installation in den Einstellungen und geh zurück.</span></div></div>
+  <div class="step"><div><b>Installieren und loslegen</b><span>Tippe auf "Installieren". Danach findest du Pegdex mit dem orangenen P auf dem Startbildschirm.</span></div></div>
+ </div>
+</div></section>
+
+<section id="fragen"><div class="wrap">
+ <h2>Häufige Fragen</h2><p class="sub"></p>
+ <details><summary>Ist die App kostenlos und sicher?</summary><p>Ja, kostenlos und ohne Werbung. Alle Daten bleiben auf deinem Handy, es gibt kein Konto und keine Übertragung ins Internet.</p></details>
+ <details><summary>Warum zeigt Android eine Warnung?</summary><p>Android warnt bei jeder App, die nicht aus dem Play Store kommt. Das ist normal. Die Warnung heißt nur, dass Google diese Datei nicht geprüft hat.</p></details>
+ <details><summary>Wie bekomme ich Updates?</summary><p>Lade einfach die neue Datei von dieser Seite und installiere sie über die alte App. Deine Sammlung bleibt erhalten. Mach vorher zur Sicherheit ein Backup in der App.</p></details>
+ <details><summary>Gibt es Pegdex für iPhone?</summary><p>Noch nicht. Im Moment gibt es nur die Android-App.</p></details>
+</div></section>
+
+<div class="wrap"><footer>
+ <span>© 2026 Pegdex</span>
+ <span>Pegdex ist ein Fan-Projekt und steht in keiner Verbindung zu Mattel oder Hot Wheels. Hot Wheels ist eine Marke von Mattel.</span>
+</footer></div>
+</body>
+</html>
