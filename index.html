@@ -64,13 +64,49 @@ footer{border-top:1px solid var(--line);padding:30px 0 50px;color:var(--muted);f
  .phone{width:44%}
  header nav{display:none}
 }
+
+.tl{position:relative;max-width:860px;margin:0 auto 0 0;padding-left:34px}
+.tl:before{content:"";position:absolute;left:11px;top:8px;bottom:8px;width:2px;background:linear-gradient(var(--accent),var(--line))}
+.ver{position:relative;margin-bottom:44px}
+.ver:before{content:"";position:absolute;left:-30px;top:6px;width:14px;height:14px;border-radius:50%;background:var(--bg);border:3px solid var(--accent)}
+.ver.now:before{background:var(--accent);box-shadow:0 0 0 6px rgba(255,138,31,.18)}
+.vh{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 14px;margin-bottom:6px}
+.vb{font-weight:800;color:var(--accent);font-size:15px;letter-spacing:.06em;text-transform:uppercase}
+.vd{color:var(--muted);font-size:14px}
+.ver h3{font-size:24px;letter-spacing:-.01em;margin-bottom:6px}
+.ver>p{color:var(--muted);max-width:620px;margin-bottom:14px}
+.ver ul{list-style:none;display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:6px 22px;max-width:760px;margin-bottom:20px}
+.ver li{position:relative;padding-left:22px;font-size:15px}
+.ver li:before{content:"+";position:absolute;left:0;color:var(--accent);font-weight:800}
+.shots{display:flex;gap:16px;overflow-x:auto;padding:6px 4px 18px;scroll-snap-type:x proximity}
+.shot{flex:none;width:170px;scroll-snap-align:start}
+.shot .phone2{border-radius:22px;border:5px solid #1b2742;overflow:hidden;background:#000;box-shadow:0 18px 36px -16px rgba(0,0,0,.7)}
+.shot img{display:block;width:100%}
+.shot small{display:block;text-align:center;color:var(--muted);font-size:13px;margin-top:8px}
+@media(max-width:860px){.shot{width:150px}}
+
+.shot{cursor:zoom-in}
+.shot .phone2{transition:transform .18s,box-shadow .18s}
+.shot:hover .phone2{transform:translateY(-4px);box-shadow:0 24px 44px -14px rgba(255,138,31,.35)}
+.zp{position:fixed;z-index:60;pointer-events:none;border-radius:26px;border:6px solid #1b2742;overflow:hidden;background:#000;box-shadow:0 30px 70px -10px rgba(0,0,0,.85);opacity:0;transform:scale(.96);transition:opacity .12s,transform .12s;display:none}
+.zp.on{opacity:1;transform:none}
+.zp img{display:block;height:100%;width:auto}
+.lb{position:fixed;inset:0;z-index:80;background:rgba(5,9,18,.92);display:none;align-items:center;justify-content:center;flex-direction:column;gap:12px;padding:20px}
+.lb.on{display:flex}
+.lb .lbi{max-height:84vh;max-width:92vw;border-radius:26px;border:6px solid #1b2742;overflow:hidden;background:#000;box-shadow:0 30px 80px rgba(0,0,0,.8)}
+.lb img{display:block;max-height:calc(84vh - 12px);max-width:calc(92vw - 12px);width:auto;height:auto}
+.lb .cap{color:var(--muted);font-size:15px}
+.lb button{position:absolute;background:rgba(255,255,255,.08);border:1px solid var(--line);color:var(--text);width:46px;height:46px;border-radius:50%;font-size:22px;cursor:pointer}
+.lb button:hover{background:rgba(255,138,31,.25)}
+.lb .x{top:18px;right:18px}.lb .pv{left:16px;top:50%}.lb .nx{right:16px;top:50%}
+@media(max-width:600px){.lb .pv{left:8px;top:auto;bottom:18px}.lb .nx{right:8px;top:auto;bottom:18px}}
 </style>
 </head>
 <body>
 <div class="wrap">
 <header>
  <img src="icon.png" alt="Pegdex-Logo"><b>Pegdex</b>
- <nav><a href="#funktionen">Funktionen</a><a href="#installieren">Installieren</a><a href="#fragen">Fragen</a></nav>
+ <nav><a href="#funktionen">Funktionen</a><a href="#verlauf">Verlauf</a><a href="#installieren">Installieren</a><a href="#fragen">Fragen</a></nav>
 </header>
 
 <div class="hero">
@@ -110,6 +146,38 @@ footer{border-top:1px solid var(--line);padding:30px 0 50px;color:var(--muted);f
  </div>
 </div></section>
 
+<section id="verlauf"><div class="wrap">
+ <h2>So ist Pegdex gewachsen</h2>
+ <p class="sub">Von der ersten einfachen Sammlungsliste bis zur App, die du heute herunterlädst. Jede Version hat etwas Neues gebracht.</p>
+ <div class="tl">
+<div class="ver">
+ <div class="vh"><span class="vb">Version 1</span></div>
+ <h3>Die erste Sammlungsliste</h3><p>Pegdex startete als schlichte Webseite für die eigene Hot-Wheels-Sammlung: Autos eintragen, durchsuchen und sortieren.</p>
+ <ul><li>Autos mit Name, Serie, Jahr, Toy-Nr., Farbe und Zustand</li><li>Suche, Filter nach Serie und Sortierung</li><li>Favoriten mit Stern, Wunschliste, Treasure-Hunt-Zähler</li><li>Backup als Datei sichern und wieder laden</li><li>Erste Android-App als Hülle um die Webseite</li></ul>
+ <div class="shots"><figure class="shot"><div class="phone2"><img src="h1.jpg" alt="Heller Look mit Auto-Grafiken" loading="lazy"></div><small>Heller Look mit Auto-Grafiken</small></figure></div>
+</div><div class="ver">
+ <div class="vh"><span class="vb">Version 2</span></div>
+ <h3>Eine echte, eigenständige App</h3><p>Pegdex wurde komplett überarbeitet. Der Inhalt steckt jetzt fest in der App, ganz ohne Internet, und sieht mit eigenen Bildern und Logo nach mehr aus.</p>
+ <ul><li>Eigenes App-Logo und eigene Titelbilder für jedes Auto</li><li>App funktioniert komplett offline, ohne Webseite</li><li>Serien-Ansicht zeigt, welche Nummern noch fehlen</li><li>Papierkorb statt endgültigem Löschen</li><li>Treasure-Hunt-Logos und eigener Treasure-Hunt-Tab</li><li>Wunschliste zum Abhaken und Warnung vor Doppelten</li><li>Kaufpreis, Sammlerwert und Mehrfachauswahl</li><li>Fotos landen mit im Backup</li></ul>
+ <div class="shots"><figure class="shot"><div class="phone2"><img src="h2.jpg" alt="Eigene Titelbilder statt Grafiken" loading="lazy"></div><small>Eigene Titelbilder statt Grafiken</small></figure></div>
+</div><div class="ver">
+ <div class="vh"><span class="vb">Version 3</span></div>
+ <h3>Neuer Look: dunkel und wie Sammelkarten</h3><p>Pegdex bekam sein heutiges Gesicht, mit Logo-Farben, Dunkelmodus und Karten, die an echte Sammelkarten erinnern.</p>
+ <ul><li>Dunkelmodus und Logo-Farben</li><li>Sammelkarten-Look mit Nummer auf jedem Auto</li><li>Ansichten: Groß, Klein oder Liste</li><li>Mehrere Fotos pro Auto</li><li>Tauschliste für Doppelte und Wunschliste</li><li>Sammlung oder Tauschliste als Bild teilen</li><li>Eigener Startbildschirm mit Logo</li></ul>
+ <div class="shots"><figure class="shot"><div class="phone2"><img src="h3a.jpg" alt="Sammelkarten-Look" loading="lazy"></div><small>Sammelkarten-Look</small></figure><figure class="shot"><div class="phone2"><img src="h3c.jpg" alt="Listenansicht" loading="lazy"></div><small>Listenansicht</small></figure><figure class="shot"><div class="phone2"><img src="h3b.jpg" alt="Tauschliste" loading="lazy"></div><small>Tauschliste</small></figure></div>
+</div><div class="ver">
+ <div class="vh"><span class="vb">Version 4</span></div>
+ <h3>Farben, Statistik und PIN</h3><p>Mehr Persönlichkeit und mehr Überblick: vier Farbvarianten, eine Statistik und eine Sperre für die App.</p>
+ <ul><li>Vier Farbvarianten: Logo-Orange, Racing-Rot, Neon-Garage, Chrom und Gelb</li><li>Statistik mit Sammlerwert, Autos pro Serie, Jahr und Zustand</li><li>Erinnerung an neue Serien</li><li>PIN-Sperre für die App</li><li>Neue Einstellungen mit Zahnrad</li></ul>
+ <div class="shots"><figure class="shot"><div class="phone2"><img src="h4a.jpg" alt="Neon-Garage" loading="lazy"></div><small>Neon-Garage</small></figure><figure class="shot"><div class="phone2"><img src="h4b.jpg" alt="Statistik in Racing-Rot" loading="lazy"></div><small>Statistik in Racing-Rot</small></figure><figure class="shot"><div class="phone2"><img src="h4c.jpg" alt="Einstellungen" loading="lazy"></div><small>Einstellungen</small></figure></div>
+</div><div class="ver now">
+ <div class="vh"><span class="vb">Version 5</span></div>
+ <h3>Schneller sammeln, smarter einkaufen</h3><p>Die aktuelle Version. Sie macht Eintragen schneller und hilft dir sogar im Laden.</p>
+ <ul><li>Schnell-Erfassung: nach dem Speichern gleich das nächste Auto</li><li>Einkaufs-Modus: "Habe ich das schon?" mit Wunschliste</li><li>12 Erfolge zum Freischalten</li><li>Wertverlauf pro Auto und als Kurve</li><li>Sammlungs-Poster als Bild</li><li>Fingerabdruck zusätzlich zur PIN</li><li>Abgleich zwischen zwei Handys</li></ul>
+ <div class="shots"><figure class="shot"><div class="phone2"><img src="h5a.jpg" alt="Einkaufs-Modus" loading="lazy"></div><small>Einkaufs-Modus</small></figure><figure class="shot"><div class="phone2"><img src="h5b.jpg" alt="Sammlungs-Poster" loading="lazy"></div><small>Sammlungs-Poster</small></figure><figure class="shot"><div class="phone2"><img src="s1.jpg" alt="Startseite" loading="lazy"></div><small>Startseite</small></figure><figure class="shot"><div class="phone2"><img src="s2.jpg" alt="Statistik" loading="lazy"></div><small>Statistik</small></figure></div>
+</div> </div>
+</div></section>
+
 <section id="installieren"><div class="wrap">
  <h2>So installierst du Pegdex</h2>
  <p class="sub">Pegdex ist nicht im Play Store. Du installierst die Datei direkt. Das dauert eine Minute.</p>
@@ -133,5 +201,32 @@ footer{border-top:1px solid var(--line);padding:30px 0 50px;color:var(--muted);f
  <span>© 2026 Pegdex</span>
  <span>Pegdex ist ein Fan-Projekt und steht in keiner Verbindung zu Mattel oder Hot Wheels. Hot Wheels ist eine Marke von Mattel.</span>
 </footer></div>
+<div class="zp" id="zp"><img alt=""></div>
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Bild vergrößert"><button class="x" aria-label="Schließen">&times;</button><button class="pv" aria-label="Zurück">&#8249;</button><div class="lbi"><img alt=""></div><div class="cap"></div><button class="nx" aria-label="Weiter">&#8250;</button></div>
+<script>
+(function(){
+var shots=[].slice.call(document.querySelectorAll('.shot')),zp=document.getElementById('zp'),zi=zp.querySelector('img'),lb=document.getElementById('lb'),li=lb.querySelector('img'),cap=lb.querySelector('.cap'),cur=0,canHover=window.matchMedia('(hover:hover) and (pointer:fine)').matches;
+function src(el){return el.querySelector('img').getAttribute('src')}
+function hidePrev(){zp.classList.remove('on');setTimeout(function(){if(!zp.classList.contains('on'))zp.style.display='none'},130)}
+function showPrev(el){
+ var r=el.getBoundingClientRect(),h=Math.min(window.innerHeight-40,760),im=el.querySelector('img'),ratio=im.naturalHeight?im.naturalWidth/im.naturalHeight:0.48,w=h*ratio+12;
+ zi.src=src(el);zp.style.height=h+'px';zp.style.width=w+'px';zp.style.display='block';
+ var left=r.right+16; if(left+w>window.innerWidth-12) left=r.left-w-16; if(left<12) left=Math.max(12,(window.innerWidth-w)/2);
+ var top=Math.max(20,Math.min(window.innerHeight-h-20,r.top+r.height/2-h/2));
+ zp.style.left=left+'px';zp.style.top=top+'px';requestAnimationFrame(function(){zp.classList.add('on')})}
+function open(i){cur=(i+shots.length)%shots.length;var el=shots[cur];li.src=src(el);li.alt=el.querySelector('small').textContent;cap.textContent=el.closest('.ver').querySelector('.vb').textContent+' · '+el.querySelector('small').textContent;lb.classList.add('on');document.body.style.overflow='hidden';hidePrev()}
+function close(){lb.classList.remove('on');document.body.style.overflow=''}
+shots.forEach(function(el,i){
+ el.tabIndex=0;el.setAttribute('role','button');
+ el.addEventListener('click',function(){open(i)});
+ el.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();open(i)}});
+ if(canHover){el.addEventListener('mouseenter',function(){showPrev(el)});el.addEventListener('mouseleave',hidePrev)}
+});
+lb.querySelector('.x').onclick=close;lb.querySelector('.pv').onclick=function(e){e.stopPropagation();open(cur-1)};lb.querySelector('.nx').onclick=function(e){e.stopPropagation();open(cur+1)};
+lb.addEventListener('click',function(e){if(e.target===lb)close()});
+document.addEventListener('keydown',function(e){if(!lb.classList.contains('on'))return;if(e.key==='Escape')close();if(e.key==='ArrowLeft')open(cur-1);if(e.key==='ArrowRight')open(cur+1)});
+window.addEventListener('scroll',hidePrev,{passive:true});
+})();
+</script>
 </body>
 </html>
